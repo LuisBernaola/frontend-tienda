@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { api, UPLOADS, money, getToken } from '../../lib/api';
+import { api, imgUrl, money, getToken } from '../../lib/api';
 import {
   ArrowLeft,
   LogOut,
@@ -70,7 +70,6 @@ export default function Admin() {
         const d = await api('/auth/me');
         if (!active) return;
 
-        // Soporta tanto { usuario: { rol } } como { rol } directamente
         const usuario = d?.usuario || d;
 
         if (!usuario || !['admin', 'empleado'].includes(usuario.rol)) {
@@ -126,7 +125,7 @@ export default function Admin() {
       precio_grande: p.precio_grande || p.precio,
       categoria_id: String(p.categoria_id)
     });
-    setPreview(p.imagen ? `${UPLOADS}/uploads/${p.imagen}` : '');
+    setPreview(p.imagen ? imgUrl(p.imagen) : '');
     setFile(null);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
@@ -340,7 +339,7 @@ export default function Admin() {
                       <tr key={p.id}>
                         <td>
                           {p.imagen
-                            ? <img className="admin-thumb" src={`${UPLOADS}/uploads/${p.imagen}`} alt="" />
+                            ? <img className="admin-thumb" src={imgUrl(p.imagen)} alt="" />
                             : '🍰'}
                         </td>
                         <td><b>{p.nombre}</b><br /><small className="muted">{p.descripcion}</small></td>
